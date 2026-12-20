@@ -14,7 +14,7 @@ cat > "$ROOT/usr/lib/firefox/distribution/policies.json" <<'JSON'
 JSON
 mkdir -p "$ROOT/usr/lib/firefox/defaults/pref"
 cat > "$ROOT/usr/lib/firefox/defaults/pref/xapp.js" <<'JS'
-// Set by the .xapp recipe (xeeonos-applications).
+// Set by the .xapp recipe (xeeonos/xapplications).
 pref("app.update.auto", false);
 pref("browser.crashReports.unsubmittedCheck.enabled", false);
 pref("widget.use-xdg-desktop-portal.file-picker", 1);

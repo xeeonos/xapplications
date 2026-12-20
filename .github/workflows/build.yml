@@ -1,6 +1,6 @@
 name: Build applications
 
-# Builds every .xapp of recipes/ with the xapp tool of xeeonos-extensions
+# Builds every .xapp of recipes/ with the xapp tool of xeeonos/extensions
 # (extension xapp) and checks it. The files are
 # uploaded as an artifact of the run: to try one, download it and put it
 # in ~/Applications on XeeonOS. Signed with secret XAPP_SIGNING_KEY when it
@@ -13,14 +13,14 @@ on:
   workflow_dispatch:
     inputs:
       xapp_ref:
-        description: Branch of xeeonos-extensions with the xapp tool
+        description: Branch of xeeonos/extensions with the xapp tool
         default: testing
 
 permissions:
   contents: read
 
 env:
-  # The xapp tool: the extension xapp of xeeonos-extensions.
+  # The xapp tool: the extension xapp of xeeonos/extensions.
   XAPP_REF: ${{ inputs.xapp_ref || 'testing' }}
 
 jobs:
@@ -32,16 +32,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: ivansollazzo/xeeonos-extensions
+          repository: ${{ github.repository_owner }}/extensions
           ref: ${{ env.XAPP_REF }}
-          path: xeeonos-extensions
+          path: extensions
       - name: Tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq erofs-utils >/dev/null
           rustup update stable && rustup default stable
-          (cd xeeonos-extensions/extensions/xapp/source && cargo build --release --locked --quiet)
-          echo "XAPP=$PWD/xeeonos-extensions/extensions/xapp/source/target/release/xapp" >> "$GITHUB_ENV"
+          (cd extensions/extensions/xapp/source && cargo build --release --locked --quiet)
+          echo "XAPP=$PWD/extensions/extensions/xapp/source/target/release/xapp" >> "$GITHUB_ENV"
       - name: Build
         env:
           XAPP_SIGNING_KEY: ${{ secrets.XAPP_SIGNING_KEY }}
